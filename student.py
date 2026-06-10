@@ -12,16 +12,15 @@ class Student:
         Student.student_id += 1
     
     def __str__(self):
-        # Calling "print(student)"" from main.py will call this method instead
-        # TODO You will need to use a variable in the loop, so you must intialize it here,
-        # that variable will need to be initalized to get items listed in the first def _init_ section
-        # TODO add a loop that will go through the course list
-            # TODO Add code here to create a string representation of a student,
-            # including first and last name and all courses that student is taking
+        # Calling "print(student)" from main.py will call this method instead
+        # Creates a string representation of a student with first name, last name, and all courses
         student_info = f"{self.first_name} {self.last_name}: "
         for course in self.courses:
             student_info += str(course) + ", "
         return student_info.rstrip(", ")
+    
+    def __repr__(self):
+        return self.__str__()
         
     def get_first_name(self):
         return self.first_name
